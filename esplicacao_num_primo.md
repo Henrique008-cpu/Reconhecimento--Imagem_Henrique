@@ -1,37 +1,37 @@
-# Explicação do código `num_primos.py`
+# Explicaï¿½ï¿½o do cï¿½digo `num_primos.py`
 
-Este arquivo explica o código Python linha a linha para a função `eh_primo(n)` que verifica se um número é primo.
+Este arquivo explica o cï¿½digo Python linha a linha para a funï¿½ï¿½o `eh_primo(n)` que verifica se um nï¿½mero ï¿½ primo.
 
 ```python
-"""Função para verificar se um número é primo."""
+"""Funï¿½ï¿½o para verificar se um nï¿½mero ï¿½ primo."""
 ```
-- Comentário de documentação do módulo (docstring).
+- Comentï¿½rio de documentaï¿½ï¿½o do mï¿½dulo (docstring).
 - Explica, de forma geral, o objetivo do arquivo.
 
 ```python
 def eh_primo(n):
 ```
-- Define a função `eh_primo` que recebe um parâmetro `n`.
-- `n` é o número que será verificado se é primo.
+- Define a funï¿½ï¿½o `eh_primo` que recebe um parï¿½metro `n`.
+- `n` ï¿½ o nï¿½mero que serï¿½ verificado se ï¿½ primo.
 
 ```python
-    """Retorna True se n for primo, caso contrário False."""
+    """Retorna True se n for primo, caso contrï¿½rio False."""
 ```
-- Docstring da função.
-- Descreve o que a função deve retornar.
+- Docstring da funï¿½ï¿½o.
+- Descreve o que a funï¿½ï¿½o deve retornar.
 
 ```python
     if not isinstance(n, int):
         return False
 ```
-- Verifica se `n` é um inteiro.
-- Se não for inteiro, retorna `False`, porque primos são definidos apenas para inteiros positivos.
+- Verifica se `n` ï¿½ um inteiro.
+- Se nï¿½o for inteiro, retorna `False`, porque primos sï¿½o definidos apenas para inteiros positivos.
 
 ```python
     if n <= 1:
         return False
 ```
-- Números menores ou iguais a 1 não são primos.
+- Nï¿½meros menores ou iguais a 1 nï¿½o sï¿½o primos.
 - Retorna `False` para 0, 1 e valores negativos.
 
 ```python
@@ -39,63 +39,63 @@ def eh_primo(n):
         return True
 ```
 - Retorna `True` para 2 e 3.
-- Eles são primos e não precisam de outras verificações.
+- Eles sï¿½o primos e nï¿½o precisam de outras verificaï¿½ï¿½es.
 
 ```python
     if n % 2 == 0 or n % 3 == 0:
         return False
 ```
-- Elimina rapidamente números pares maiores que 2.
-- Também elimina números divisíveis por 3 maiores que 3.
-- Essa verificação reduz o número de testes posteriores.
+- Elimina rapidamente nï¿½meros pares maiores que 2.
+- Tambï¿½m elimina nï¿½meros divisï¿½veis por 3 maiores que 3.
+- Essa verificaï¿½ï¿½o reduz o nï¿½mero de testes posteriores.
 
 ```python
     i = 5
 ```
 - Inicia o divisor de teste em 5.
-- A partir daqui o código testa apenas candidatos do tipo `6k - 1` e `6k + 1`.
+- A partir daqui o cï¿½digo testa apenas candidatos do tipo `6k - 1` e `6k + 1`.
 
 ```python
     while i * i <= n:
 ```
-- Continua os testes enquanto `i` for menor ou igual à raiz quadrada de `n`.
-- Se nenhum divisor for encontrado até a raiz quadrada, `n` é primo.
+- Continua os testes enquanto `i` for menor ou igual ï¿½ raiz quadrada de `n`.
+- Se nenhum divisor for encontrado atï¿½ a raiz quadrada, `n` ï¿½ primo.
 
 ```python
         if n % i == 0 or n % (i + 2) == 0:
             return False
 ```
-- Verifica se `n` é divisível por `i` ou por `i + 2`.
-- Essa sequência cobre todos os possíveis divisores primos além de 2 e 3.
+- Verifica se `n` ï¿½ divisï¿½vel por `i` ou por `i + 2`.
+- Essa sequï¿½ncia cobre todos os possï¿½veis divisores primos alï¿½m de 2 e 3.
 
 ```python
         i += 6
 ```
-- Avança o teste para o próximo par de candidatos.
-- Mantém `i` em 5, 11, 17, 23, ... e `i + 2` em 7, 13, 19, 25, ...
+- Avanï¿½a o teste para o prï¿½ximo par de candidatos.
+- Mantï¿½m `i` em 5, 11, 17, 23, ... e `i + 2` em 7, 13, 19, 25, ...
 
 ```python
     return True
 ```
-- Se nenhum divisor for encontrado, `n` é primo.
+- Se nenhum divisor for encontrado, `n` ï¿½ primo.
 - Retorna `True`.
 
 ```python
 if __name__ == "__main__":
 ```
-- Bloco que só é executado quando o arquivo é executado diretamente.
-- Não roda se o módulo for importado por outro script.
+- Bloco que sï¿½ ï¿½ executado quando o arquivo ï¿½ executado diretamente.
+- Nï¿½o roda se o mï¿½dulo for importado por outro script.
 
 ```python
     numeros_teste = [0, 1, 2, 3, 4, 5, 16, 17, 18, 19, 20, 97, 100]
 ```
-- Define uma lista de números usados para testar a função.
-- Inclui exemplos de números primos e não primos.
+- Define uma lista de nï¿½meros usados para testar a funï¿½ï¿½o.
+- Inclui exemplos de nï¿½meros primos e nï¿½o primos.
 
 ```python
     for numero in numeros_teste:
-        print(f"{numero}: {'primo' if eh_primo(numero) else 'não primo'}")
+        print(f"{numero}: {'primo' if eh_primo(numero) else 'nï¿½o primo'}")
 ```
-- Itera sobre cada número da lista.
+- Itera sobre cada nï¿½mero da lista.
 - Chama `eh_primo(numero)` e imprime o resultado formatado.
-- Mostra se cada número é primo ou não.
+- Mostra se cada nï¿½mero ï¿½ primo ou nï¿½o.
